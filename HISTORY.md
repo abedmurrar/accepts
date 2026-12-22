@@ -1,3 +1,25 @@
+2.0.1-fork.0 / unreleased
+=========================
+
+  * Fork of accepts 2.0.0 (jshttp/accepts, by Jonathan Ong, Douglas
+    Christopher Wilson and contributors, MIT License) at
+    abedmurrar/accepts, with the same answers, the same errors and the same
+    reads
+  * Strict TypeScript in `src/`, compiled by tsc to CommonJS `index.js`.
+    `import` sees the same names as in 2.0.0 (no `__esModule`)
+  * Hand-written `index.d.ts` in the shape of `@types/accepts` 1.3, with
+    2.0.0's call with `new`; the request is any object with Node's request
+    headers, so an HTTP/2 request fits too
+  * `var` is `const` and `let`
+  * Requires Node.js 22 or newer
+  * Tests: 2.0.0's mocha suite on `node:test` (with Node's
+    `isDeepStrictEqual` for `deep-equal`), plus a property test against
+    accepts 2.0.0
+  * CI: Node.js 22, 24 and 26 on Linux and Windows, 100% coverage, lint and
+    types
+  * Tooling: Biome, TypeScript 7; mocha, nyc, eslint and the Scorecard
+    workflow are gone
+
 2.0.0 / 2024-08-31
 ==================
 

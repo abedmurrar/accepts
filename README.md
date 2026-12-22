@@ -17,6 +17,29 @@ In addition to negotiator, it allows:
 - Returns `false` when no types match
 - Treats non-existent headers as `*`
 
+## This fork
+
+This is [abedmurrar/accepts](https://github.com/abedmurrar/accepts), a fork
+of [jshttp/accepts](https://github.com/jshttp/accepts) 2.0.0 used by
+[abedmurrar/express](https://github.com/abedmurrar/express). It gives
+exactly the answers accepts 2.0.0 gives, for every request and every way of
+calling its methods, throws the same errors, and reads the request and the
+arrays given the same way (a property test checks it against the npm
+package). It differs only in how it is built:
+
+  * strict TypeScript in `src/`, compiled to CommonJS (never ESM-only), with
+    a hand-written `index.d.ts` in the shape of `@types/accepts` 1.3
+  * Node.js 22 or newer
+  * tests on `node:test`, with 100% coverage
+
+Like 2.0.0, it depends on `negotiator` and `mime-types` from npm.
+abedmurrar/express vendors its own copies of both, which are also forked:
+[abedmurrar/negotiator](https://github.com/abedmurrar/negotiator) and
+[abedmurrar/mime-types](https://github.com/abedmurrar/mime-types).
+`master` mirrors upstream.
+
+It is not published to npm: abedmurrar/express vendors it.
+
 ## Installation
 
 This is a [Node.js](https://nodejs.org/en/) module available through the
